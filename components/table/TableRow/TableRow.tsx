@@ -1,6 +1,8 @@
 import Link from "next/link";
 import Image from "next/image";
 import { useTranslation } from "next-i18next";
+import OfferPrice from "@components/ui/OfferPrice";
+import type { SpecialOffer } from "../../../lib/specialOffer";
 
 export interface TableRowProps {
     id: number;
@@ -12,9 +14,10 @@ export interface TableRowProps {
     price: string;
     additionalRoom: number,
     img: string;
+    offer?: SpecialOffer;
 }
 
-const TableRow = ({ apartmentNumber, numberOfRooms, availability, price, totalArea, floor, additionalRoom, id, img }: TableRowProps) => {
+const TableRow = ({ apartmentNumber, numberOfRooms, availability, price, totalArea, floor, additionalRoom, id, img, offer }: TableRowProps) => {
     function getColor() {
         switch (availability) {
             case "voľný":
@@ -37,7 +40,9 @@ const TableRow = ({ apartmentNumber, numberOfRooms, availability, price, totalAr
 
     return (
         <Link href={`/apartman/${id}`}>
-            <div className={'group cursor-pointer w-full flex items-center justify-between py-[20px] hover:bg-[#0E3F3B33] xl:relative'}>
+            <div className={`group cursor-pointer flex items-center justify-between py-[20px] xl:relative ${offer
+                ? 'flex-wrap xl:flex-nowrap -mx-4 pl-3 pr-4 mb-[4px] border-l-4 border-yellow bg-[#FFEFD1] hover:bg-[#FFE2AD]'
+                : 'w-full hover:bg-[#0E3F3B33]'}`}>
                 <div className={'xl:w-[130px] font-bold text-[18px] leading-[28px]'}>
                     {apartmentNumber}
                 </div>
@@ -55,13 +60,14 @@ const TableRow = ({ apartmentNumber, numberOfRooms, availability, price, totalAr
                 </div>
                 <div className={'xl:w-[130px] hidden xl:flex'}>
                     {/* {price ? `${price} €` : '-'} */}
-                    {price}
+                    {offer ? <OfferPrice offer={offer} /> : price}
                 </div>
                 <div className={'xl:w-[130px]'}>
                     <div className={`${getColor()} w-min px-[10px] h-[30px] flex items-center justify-center font-medium text-white text-[14px] leading-[20px] ml-auto`}>
                         {translateAvailability(availability)}
                     </div>
                 </div>
+                {offer && <OfferPrice offer={offer} className={'w-full mt-[12px] xl:hidden'} />}
                 <div className={`absolute w-[200px] h-[180px] hidden group-hover:flex items-center flex-col z-[3] top-[90%] left-[39%]`}>
                     <div style={{
                         width: 0,

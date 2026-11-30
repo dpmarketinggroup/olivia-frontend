@@ -18,6 +18,8 @@ import { useRouter } from "next/router";
 import { useStore } from "../../lib/store/useStore";
 import { strapi } from "../../lib/strapi.server";
 import { Button } from "@components/ui";
+import OfferPrice from "@components/ui/OfferPrice";
+import { getSpecialOffer } from "../../lib/specialOffer";
 import { CarDescription } from "@components/common/Description/Description";
 import axios from "axios";
 import PhoneInput from "react-phone-number-input";
@@ -114,6 +116,7 @@ const ApartmentDetail = () => {
     hala,
     spalna,
   } = apartment.data.attributes;
+  const offer = getSpecialOffer(apartment.data.attributes);
 
 
 
@@ -582,7 +585,11 @@ const ApartmentDetail = () => {
                 </p>
                 <span className="font-bold text-[16px] leading-6 tracking-[-0.1px]">
                   {/* {cena ? `${cena} €` : "-"} */}
-                  {translate("top-apartments-premium-properties-6")}
+                  {offer ? (
+                    <OfferPrice offer={offer} className="items-end" />
+                  ) : (
+                    translate("top-apartments-premium-properties-6")
+                  )}
                 </span>
               </div>
               <div className="flex justify-between mb-[15px]">

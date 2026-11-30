@@ -17,6 +17,7 @@ import Image from "next/image";
 import Marquee from "react-fast-marquee";
 import { OverButtonIcon } from "@components/icons";
 import ArrowLink from "@components/icons/ArrowLink";
+import { useOfferActive } from "../../../lib/specialOffer";
 
 interface NavbarProps {
   mainPage?: boolean;
@@ -34,6 +35,7 @@ const Navbar: FunctionComponent<NavbarProps> = ({ mainPage = false }) => {
   const { t: translate } = useTranslation("home");
   const [isScrolled, setIsScrolled] = useState(false);
   const [isWhite, setIsWhite] = useState(false);
+  const offerActive = useOfferActive();
 
 
   useEffect(() => {
@@ -42,6 +44,7 @@ const Navbar: FunctionComponent<NavbarProps> = ({ mainPage = false }) => {
       asPath.includes("apartman") || // ✅ obsahuje slovo "apartman"
       asPath.startsWith("/stresne-apartmany") ||
       asPath.startsWith("/en/stresne-apartmany") ||
+      asPath.startsWith("/end-of-year-exclusive") ||
       asPath.startsWith("/podnety") ||
       asPath.startsWith("/en/podnety") ||
       asPath.startsWith("/gdpr") ||
@@ -214,6 +217,11 @@ const Navbar: FunctionComponent<NavbarProps> = ({ mainPage = false }) => {
               {translate("apartment-swiper-link")}
 
             </Link>
+            {offerActive && (
+              <Link href="/end-of-year-exclusive" className="mt-1 px-[10px] py-[3px] bg-yellow text-[#0E3F3B] uppercase whitespace-nowrap">
+                {translate("offer-heading")}
+              </Link>
+            )}
             {/* <Link href="/stresne-apartmany" className={` ${isWhite || isScrolled ? "text-black " : "text-white"}  uppercase flex justify-center items-center mt-1`}>
               <p className="">{translate("footer-link-top-apartments")}</p>
 
@@ -267,6 +275,14 @@ const Navbar: FunctionComponent<NavbarProps> = ({ mainPage = false }) => {
                 {translate("apartment-swiper-link")}
 
               </Link>
+              {offerActive && (
+                <Link onClick={() => {
+                  setIsOpenMobileNav((o) => !o);
+                  setScrollLocked((c) => !c);
+                }} href="/end-of-year-exclusive" className="px-[10px] py-[3px] bg-yellow text-[#0E3F3B] uppercase mx-auto">
+                  {translate("offer-heading")}
+                </Link>
+              )}
               {/* <Link onClick={() => {
                 setIsOpenMobileNav((o) => !o);
                 setScrollLocked((c) => !c);

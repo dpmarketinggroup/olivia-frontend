@@ -1,0 +1,133 @@
+import Link from "next/link";
+import { Poppins } from "next/font/google";
+import { useRouter } from "next/router";
+import { useTranslation } from "next-i18next";
+import { A11y, Navigation } from "swiper";
+import { Swiper, SwiperSlide } from "swiper/react";
+import { LeftArrow, RightArrow } from "@components/icons";
+import { useSpecialOffers } from "../../../lib/hooks/useSpecialOffers";
+import { formatPrice } from "../../../lib/specialOffer";
+import FloorPlanImage from "./FloorPlanImage";
+
+import "swiper/css";
+import "swiper/css/a11y";
+
+const poppins = Poppins({
+  subsets: ["latin", "latin-ext"],
+  weight: ["400", "500", "600"],
+  display: "swap",
+});
+
+const NAV_BUTTON =
+  "w-[40px] h-[40px] sm:w-[48px] sm:h-[48px] flex items-center justify-center border border-[#E0CFA2] hover:bg-[#E0CFA2]/20 disabled:opacity-30 [&.swiper-button-lock]:hidden";
+
+interface OfferSwiperProps {
+  className?: string;
+}
+
+const OfferSwiper = ({ className = "" }: OfferSwiperProps) => {
+  const { t: translate } = useTranslation("home");
+  const { locale } = useRouter();
+  const { active, apartments } = useSpecialOffers();
+
+  if (!active || apartments.length === 0) return null;
+
+  const formatNumber = (value: string) =>
+    locale === "sk" ? value.replace(".", ",") : value;
+
+  return (
+    <div className={`${poppins.className} bg-primary px-4 xl:px-0 py-[20px] sm:py-[28px] ${className}`}>
+      <div className={"w-full max-w-[1200px] mx-auto"}>
+        <div className={"flex items-center justify-between gap-4 mb-[14px] sm:mb-[20px]"}>
+          <h2 className={"text-[#E0CFA2] font-semibold text-[20px] leading-[28px] sm:text-[32px] sm:leading-[40px] xl:text-[36px]"}>
+            {translate("offer-heading")}
+          </h2>
+          <div className={"flex gap-[8px] shrink-0"}>
+            <button type="button" className={`offer-prev ${NAV_BUTTON}`}>
+              <LeftArrow className="w-[20px] h-[20px]" stroke="#E0CFA2" />
+            </button>
+            <button type="button" className={`offer-next ${NAV_BUTTON}`}>
+              <RightArrow className="w-[20px] h-[20px]" stroke="#E0CFA2" />
+            </button>
+          </div>
+        </div>
+
+        <Swiper
+          modules={[Navigation, A11y]}
+          navigation={{ prevEl: ".offer-prev", nextEl: ".offer-next" }}
+          a11y={{
+            prevSlideMessage: translate("offer-prev") ?? "",
+            nextSlideMessage: translate("offer-next") ?? "",
+          }}
+          slidesPerView={"auto"}
+          spaceBetween={24}
+        >
+          {apartments.map(({ id, apartmentNumber, numberOfRooms, totalArea, floor, img, offer }) => (
+            <SwiperSlide key={id} className={"!h-auto !w-full sm:!w-[588px]"}>
+              <Link
+                href={`/apartman/${id}`}
+                className={"group h-full flex flex-col bg-[#F5F0E8] text-[#0E3F3B] p-[14px] sm:px-[28px] sm:py-[20px]"}
+              >
+                <h3 className={"text-[24px] leading-[30px] sm:text-[30px] sm:leading-[36px]"}>
+                  {translate("offer-apartment", { number: apartmentNumber })}
+                </h3>
+                <p className={"text-green2 font-medium text-[13px] sm:text-[15px] leading-[20px] mt-[2px]"}>
+                  {[
+                    translate("offer-rooms", { rooms: formatNumber(String(numberOfRooms)) }),
+                    `${formatNumber(totalArea.toFixed(2))} m²`,
+                    translate("offer-floor", { floor }),
+                  ].join(" · ")}
+                </p>
+
+                <div className={"bg-[#FEFDFA] border border-[#E4DDCC] mt-[10px] sm:mt-[14px] px-[12px] py-[8px]"}>
+                  <p className={"text-green2 font-medium text-[12px] leading-[18px]"}>
+                    {translate("offer-floor-plan")}
+                  </p>
+                  <div className={"offer-plan relative"}>
+                    <FloorPlanImage
+                      src={img}
+                      alt={`${translate("offer-floor-plan")} – ${translate("offer-apartment", { number: apartmentNumber })}`}
+                    />
+                  </div>
+                </div>
+
+                {/* na mobile je zvýhodnená cena v samostatnom riadku, aby zostala dostatočne veľká */}
+                <dl className={"grid grid-cols-2 sm:grid-cols-[auto_auto_auto] bg-primary text-white whitespace-nowrap mt-[10px] sm:mt-[14px] px-[14px] py-[10px] sm:py-[12px]"}>
+                  <div className={"sm:pr-[12px]"}>
+                    <dt className={"font-medium text-[13px] leading-[20px]"}>{translate("offer-list-price")}</dt>
+                    <dd className={"text-[18px] sm:text-[20px] leading-[28px] sm:leading-[36px]"}>
+                      <del>{formatPrice(offer.originalPrice)}</del>
+                    </dd>
+                  </div>
+                  <div className={"order-last sm:order-none col-span-2 sm:col-span-1 border-t sm:border-t-0 sm:border-x border-white/25 mt-[6px] pt-[6px] sm:mt-0 sm:pt-0 sm:px-[14px]"}>
+                    <dt className={"font-medium text-[13px] leading-[20px]"}>{translate("offer-special-price")}</dt>
+                    <dd className={"text-[#E0CFA2] font-semibold text-[28px] leading-[36px]"}>
+                      {formatPrice(offer.discountedPrice)}
+                    </dd>
+                  </div>
+                  <div className={"pl-[14px] border-l border-white/25 sm:border-l-0"}>
+                    <dt className={"font-medium text-[13px] leading-[20px]"}>{translate("offer-savings")}</dt>
+                    <dd className={"text-[#E0CFA2] font-semibold text-[20px] leading-[28px] sm:leading-[36px]"}>
+                      {formatPrice(offer.originalPrice - offer.discountedPrice)}
+                    </dd>
+                  </div>
+                </dl>
+
+                <div className={"flex items-center justify-between gap-4 mt-auto pt-[10px] sm:pt-[14px]"}>
+                  <p className={"font-medium text-[13px] sm:text-[15px] leading-[22px]"}>
+                    {translate("offer-validity")}
+                  </p>
+                  <span aria-hidden className={"text-[22px] leading-[22px] transition-transform group-hover:translate-x-1"}>
+                    →
+                  </span>
+                </div>
+              </Link>
+            </SwiperSlide>
+          ))}
+        </Swiper>
+      </div>
+    </div>
+  );
+};
+
+export default OfferSwiper;

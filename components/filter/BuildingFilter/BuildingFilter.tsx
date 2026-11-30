@@ -11,6 +11,7 @@ import Link from "next/link";
 import { useTranslation } from "next-i18next";
 import Both from "@components/icons/Both";
 import { STRAPI_PROXY } from "../../../lib/api";
+import { getSpecialOffer } from "../../../lib/specialOffer";
 import OverButtonIcon from "@components/icons/OverButton";
 import OverButtonBigIcon from "@components/icons/OverButtonBig";
 import Image from "next/image";
@@ -22,7 +23,8 @@ export type Response = {
     balkon_rozloha?: number;
     terasa_rozloha?: number;
     celkova_rozloha: number;
-    cena: string;
+    cena: string | null;
+    zlavnena_cena?: number | null;
     chodba_rozloha?: number;
     chodba_rozloha2?: number;
     cislo_bytu: string;
@@ -700,6 +702,7 @@ const Building = () => {
                       getAdditionalRoom(attributes).toFixed(2)
                     ),
                     img: attributes.primarna_foto.data.attributes.url,
+                    offer: getSpecialOffer(attributes),
                   },
                 ]}
               />
@@ -761,6 +764,7 @@ const Building = () => {
                       getAdditionalRoom(attributes).toFixed(2)
                     ),
                     img: attributes.primarna_foto.data.attributes.url,
+                    offer: getSpecialOffer(attributes),
                   },
                 ]}
               />
@@ -822,6 +826,7 @@ const Building = () => {
                       getAdditionalRoom(attributes).toFixed(2)
                     ),
                     img: attributes.primarna_foto.data.attributes.url,
+                    offer: getSpecialOffer(attributes),
                   },
                 ]}
               />
@@ -884,6 +889,7 @@ const Building = () => {
                       getAdditionalRoom(attributes).toFixed(2)
                     ),
                     img: attributes.primarna_foto.data.attributes.url,
+                    offer: getSpecialOffer(attributes),
                   },
                 ]}
               />
@@ -946,6 +952,7 @@ const Building = () => {
                       getAdditionalRoom(attributes).toFixed(2)
                     ),
                     img: attributes.primarna_foto.data.attributes.url,
+                    offer: getSpecialOffer(attributes),
                   },
                 ]}
               />

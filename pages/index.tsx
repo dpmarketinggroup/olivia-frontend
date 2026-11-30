@@ -37,6 +37,10 @@ const ApartmentSwiper = dynamic(() => import("@components/swiper/ApartmentSwiper
   loading: () => <p>Loading...</p>,
 });
 
+const OfferSwiper = dynamic(() => import("@components/swiper/OfferSwiper"), {
+  ssr: false,
+});
+
 const MapFooter = dynamic(() => import("@components/common/MapFooter"), {
   ssr: false,
 });
@@ -154,6 +158,8 @@ const Home = () => {
           </div>
         </div>
       </div>
+      {/* odstupy od blokov nad a pod, ktoré presahujú svoj kontajner */}
+      <OfferSwiper className="md:mt-[130px] xl:mt-0 xl:mb-[130px]" />
       {/* <div className="flex justify-center md:h-[400px] sm:h-[350px] h-[250px] xl:mt-2 mt-20 mb-10">*/}
 
 
