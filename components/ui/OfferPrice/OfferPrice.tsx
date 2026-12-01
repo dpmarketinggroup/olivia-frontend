@@ -24,6 +24,9 @@ const OfferPrice = ({ offer, className = "" }: OfferPriceProps) => {
             <strong className={"text-primary font-bold text-[22px] leading-[26px] whitespace-nowrap"}>
                 {formatPrice(offer.discountedPrice)}
             </strong>
+            <span className={"text-[#0E3F3B] font-medium text-[13px] leading-[18px] whitespace-nowrap"}>
+                {translate("offer-price-valid-until")}
+            </span>
         </div>
     );
 };

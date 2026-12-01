@@ -11,10 +11,6 @@ const SpecialOffer = () => {
   const price: string = translate("top-apartments-premium-properties-6");
   const rows = apartments.map((apartment) => ({ ...apartment, price }));
 
-  const discounts = rows.map(({ offer }) => offer.discountPercent);
-  const maxDiscount = Math.max(0, ...discounts);
-  const sameDiscount = discounts.every((discount) => discount === maxDiscount);
-
   const columns = [
     { label: translate("filter-apartment-num") },
     { label: translate("filter-floor") },
@@ -32,17 +28,32 @@ const SpecialOffer = () => {
           <OverButtonBigIcon height="259" width="259" />
         </div>
         <div className={"relative w-full max-w-[1200px] mx-auto px-4 xl:px-0 py-[50px] xl:py-[70px]"}>
-          {active && maxDiscount > 0 && (
-            <span className={"inline-block bg-yellow text-[#0E3F3B] font-bold text-[18px] leading-[28px] px-[16px] py-[4px] mb-[20px]"}>
-              {translate(sameDiscount ? "offer-badge" : "offer-badge-max", { percent: maxDiscount })}
-            </span>
+          {active ? (
+            <>
+              <p className={"text-[#E0CFA2] font-medium text-[20px] leading-[28px] xl:text-[24px] xl:leading-[32px] mb-[12px]"}>
+                {translate("offer-heading")}
+              </p>
+              <h1 className={"text-white text-[32px] leading-[40px] xl:text-[56px] xl:leading-[64px] tracking-[-1px]"}>
+                <span className={"block"}>{translate("offer-title-1")}</span>
+                <span className={"block"}>{translate("offer-title-2")}</span>
+              </h1>
+              <p className={"text-[#E0CFA2] font-bold text-[18px] leading-7 xl:text-[20px] mt-[24px]"}>
+                {translate("offer-valid-until")}
+              </p>
+              <p className={"text-white text-[16px] leading-[24px] mt-[8px] max-w-[720px]"}>
+                {translate("offer-condition")}
+              </p>
+            </>
+          ) : (
+            <>
+              <h1 className={"text-white text-[36px] leading-[42px] xl:text-[56px] xl:leading-[64px] tracking-[-1px]"}>
+                {translate("offer-heading")}
+              </h1>
+              <p className={"text-white text-[18px] leading-7 mt-[16px] max-w-[640px]"}>
+                {translate("offer-ended")}
+              </p>
+            </>
           )}
-          <h1 className={"text-white text-[36px] leading-[42px] xl:text-[56px] xl:leading-[64px] tracking-[-1px]"}>
-            {translate("offer-heading")}
-          </h1>
-          <p className={"text-white text-[18px] leading-7 mt-[16px] max-w-[640px]"}>
-            {translate(active ? "offer-description" : "offer-ended")}
-          </p>
           {!active && (
             <Link href={"/ponuka-apartmanov"} className={"inline-block mt-[24px] text-white underline underline-offset-4"}>
               {translate("filter-heading")}

@@ -8,6 +8,7 @@ import type { AppProps } from "next/app";
 import { MantineProvider } from "@mantine/core";
 import Navbar from "@components/common/Navbar";
 import Footer from "@components/common/Footer";
+import OfferPopup from "@components/common/OfferPopup";
 import { useRouter } from "next/router";
 import Head from "next/head";
 import Script from "next/script";
@@ -80,6 +81,7 @@ function MyApp({ Component, pageProps }: AppProps) {
         ) : (
           <Footer />
         )}
+        <OfferPopup />
       </MantineProvider>
     </>
   );

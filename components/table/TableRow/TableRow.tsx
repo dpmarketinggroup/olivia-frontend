@@ -56,7 +56,12 @@ const TableRow = ({ apartmentNumber, numberOfRooms, availability, price, totalAr
                     {totalArea}
                 </div>
                 <div className={'xl:w-[130px] hidden xl:flex'}>
-                    {additionalRoom}
+                    {additionalRoom > 0 ? additionalRoom : (
+                        <>
+                            <span aria-hidden>–</span>
+                            <span className={'sr-only'}>{translate("no-balcony-terrace")}</span>
+                        </>
+                    )}
                 </div>
                 <div className={'xl:w-[130px] hidden xl:flex'}>
                     {/* {price ? `${price} €` : '-'} */}

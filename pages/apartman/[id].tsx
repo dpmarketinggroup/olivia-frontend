@@ -462,6 +462,16 @@ const ApartmentDetail = () => {
         <div className="flex  gap-10 flex-col md:flex-row  justify-between ">
 
           <div className="flex flex-col gap-[20px]  mb-[70px] items-center xl:items-start justify-center w-full max-w-1/2 ">
+            {offer && (
+              <div className="w-full bg-[#FFEFD1] border-l-4 border-yellow text-[#0E3F3B] px-[20px] py-[16px]">
+                <p className="font-bold text-[20px] leading-[28px] xl:text-[24px] xl:leading-[32px]">
+                  {translate("offer-valid-until")}
+                </p>
+                <p className="text-[14px] leading-[20px] mt-[4px]">
+                  {translate("offer-condition")}
+                </p>
+              </div>
+            )}
             <div
               className={
                 " mb-[-50px] xl:mb-0 cursor-pointer"
@@ -619,7 +629,7 @@ const ApartmentDetail = () => {
                 <span className="text-[24px]">{celkova_rozloha} m²</span>
               </div>
 
-              {kuchynska_miestnostv2_rozloha && (
+              {kuchynska_miestnostv2_rozloha > 0 && (
                 <div className="flex justify-between mb-[15px]">
                   <p className="font-medium text-[16px] text-[#0E3F3B4D] leading-6 tracking-[0.1px]">
                     {translate("filter-kitchen")}
@@ -627,7 +637,7 @@ const ApartmentDetail = () => {
                   <span className={"font-bold"}>{kuchynska_miestnostv2_rozloha} m²</span>
                 </div>
               )}
-              {predsien_rozloha && (
+              {predsien_rozloha > 0 && (
                 <div className="flex justify-between mb-[15px]">
                   <p className="font-medium text-[16px] text-[#0E3F3B4D] leading-6 tracking-[0.1px]">
                     {translate("filter-vestibule")}
@@ -635,7 +645,7 @@ const ApartmentDetail = () => {
                   <span className={"font-bold"}>{predsien_rozloha} m²</span>
                 </div>
               )}
-              {obyvacia_izba_rozloha && (
+              {obyvacia_izba_rozloha > 0 && (
                 <div className="flex justify-between mb-[15px]">
                   <p className="font-medium text-[16px] text-[#0E3F3B4D] leading-6 tracking-[0.1px]">
                     {translate("filter-livingroom")}
@@ -643,7 +653,7 @@ const ApartmentDetail = () => {
                   <span className={"font-bold"}>{obyvacia_izba_rozloha} m²</span>
                 </div>
               )}
-              {chodba_rozloha && (
+              {chodba_rozloha > 0 && (
                 <div className="flex justify-between mb-[15px]">
                   <p className="font-medium text-[16px] text-[#0E3F3B4D] leading-6 tracking-[0.1px]">
                     {translate("filter-hallway")}
@@ -651,7 +661,7 @@ const ApartmentDetail = () => {
                   <span className={"font-bold"}>{chodba_rozloha} m²</span>
                 </div>
               )}
-              {chodba_rozloha2 && (
+              {chodba_rozloha2 > 0 && (
                 <div className="flex justify-between mb-[15px]">
                   <p className="font-medium text-[16px] text-[#0E3F3B4D] leading-6 tracking-[0.1px]">
                     {translate("filter-hallway")}
@@ -659,7 +669,7 @@ const ApartmentDetail = () => {
                   <span className={"font-bold"}>{chodba_rozloha2} m²</span>
                 </div>
               )}
-              {pracovna_rozloha && (
+              {pracovna_rozloha > 0 && (
                 <div className="flex justify-between mb-[15px]">
                   <p className="font-medium text-[16px] text-[#0E3F3B4D] leading-6 tracking-[0.1px]">
                     {translate("office")}
@@ -667,7 +677,7 @@ const ApartmentDetail = () => {
                   <span className={"font-bold"}>{pracovna_rozloha} m²</span>
                 </div>
               )}
-              {spaci_kut_rozloha && (
+              {spaci_kut_rozloha > 0 && (
                 <div className="flex justify-between mb-[15px]">
                   <p className="font-medium text-[16px] text-[#0E3F3B4D] leading-6 tracking-[0.1px]">
                     {translate("sleeping-area")}
@@ -675,7 +685,7 @@ const ApartmentDetail = () => {
                   <span className={"font-bold"}>{spaci_kut_rozloha} m²</span>
                 </div>
               )}
-              {izba4_rozloha && (
+              {izba4_rozloha > 0 && (
                 <div className="flex justify-between mb-[15px]">
                   <p className="font-medium text-[16px] text-[#0E3F3B4D] leading-6 tracking-[0.1px]">
                     {translate("filter-wardrobe")}
@@ -683,7 +693,7 @@ const ApartmentDetail = () => {
                   <span className={"font-bold"}>{izba4_rozloha} m²</span>
                 </div>
               )}
-              {satnik2_rozloha && (
+              {satnik2_rozloha > 0 && (
                 <div className="flex justify-between mb-[15px]">
                   <p className="font-medium text-[16px] text-[#0E3F3B4D] leading-6 tracking-[0.1px]">
                     {translate("filter-wardrobe")}2
@@ -691,7 +701,7 @@ const ApartmentDetail = () => {
                   <span className={"font-bold"}>{satnik2_rozloha} m²</span>
                 </div>
               )}
-              {satnik3_rozloha && (
+              {satnik3_rozloha > 0 && (
                 <div className="flex justify-between mb-[15px]">
                   <p className="font-medium text-[16px] text-[#0E3F3B4D] leading-6 tracking-[0.1px]">
                     {translate("filter-wardrobe")}3
@@ -699,7 +709,7 @@ const ApartmentDetail = () => {
                   <span className={"font-bold"}>{satnik3_rozloha} m²</span>
                 </div>
               )}
-              {izba_rozloha && (
+              {izba_rozloha > 0 && (
                 <div className="flex justify-between mb-[15px]">
                   <p className="font-medium text-[16px] text-[#0E3F3B4D] leading-6 tracking-[0.1px]">
                     {translate("filter-room-n")}1
@@ -707,7 +717,7 @@ const ApartmentDetail = () => {
                   <span className={"font-bold"}>{izba_rozloha} m²</span>
                 </div>
               )}
-              {izba2_rozloha && (
+              {izba2_rozloha > 0 && (
                 <div className="flex justify-between mb-[15px]">
                   <p className="font-medium text-[16px] text-[#0E3F3B4D] leading-6 tracking-[0.1px]">
                     {translate("filter-room-n")}2
@@ -715,7 +725,7 @@ const ApartmentDetail = () => {
                   <span className={"font-bold"}>{izba2_rozloha} m²</span>
                 </div>
               )}
-              {izba3_rozloha && (
+              {izba3_rozloha > 0 && (
                 <div className="flex justify-between mb-[15px]">
                   <p className="font-medium text-[16px] text-[#0E3F3B4D] leading-6 tracking-[0.1px]">
                     {translate("filter-room-n")}3
@@ -723,7 +733,7 @@ const ApartmentDetail = () => {
                   <span className={"font-bold"}>{izba3_rozloha} m²</span>
                 </div>
               )}
-              {kupelna_rozloha && (
+              {kupelna_rozloha > 0 && (
                 <div className="flex justify-between mb-[15px]">
                   <p className="font-medium text-[16px] text-[#0E3F3B4D] leading-6 tracking-[0.1px]">
                     {translate("filter-bathroom")}
@@ -731,7 +741,7 @@ const ApartmentDetail = () => {
                   <span className={"font-bold"}>{kupelna_rozloha} m²</span>
                 </div>
               )}
-              {kupelna2_rozloha && (
+              {kupelna2_rozloha > 0 && (
                 <div className="flex justify-between mb-[15px]">
                   <p className="font-medium text-[16px] text-[#0E3F3B4D] leading-6 tracking-[0.1px]">
                     {translate("filter-bathroom")}2
@@ -739,7 +749,7 @@ const ApartmentDetail = () => {
                   <span className={"font-bold"}>{kupelna2_rozloha} m²</span>
                 </div>
               )}
-              {wc_rozloha && (
+              {wc_rozloha > 0 && (
                 <div className="flex justify-between mb-[15px]">
                   <p className="font-medium text-[16px] text-[#0E3F3B4D] leading-6 tracking-[0.1px]">
                     WC
@@ -747,7 +757,7 @@ const ApartmentDetail = () => {
                   <span className={"font-bold"}>{wc_rozloha} m²</span>
                 </div>
               )}
-              {kupelna_wc_rozloha && (
+              {kupelna_wc_rozloha > 0 && (
                 <div className="flex justify-between mb-[15px]">
                   <p className="font-medium text-[16px] text-[#0E3F3B4D] leading-6 tracking-[0.1px]">
                     {translate("filter-bathroom")} + WC
@@ -755,7 +765,7 @@ const ApartmentDetail = () => {
                   <span className={"font-bold"}>{kupelna_wc_rozloha} m²</span>
                 </div>
               )}
-              {kupelna_wc_1_rozloha && (
+              {kupelna_wc_1_rozloha > 0 && (
                 <div className="flex justify-between mb-[15px]">
                   <p className="font-medium text-[16px] text-[#0E3F3B4D] leading-6 tracking-[0.1px]">
                     {translate("filter-bathroom")} + WC 1
@@ -763,7 +773,7 @@ const ApartmentDetail = () => {
                   <span className={"font-bold"}>{kupelna_wc_1_rozloha} m²</span>
                 </div>
               )}
-              {kupelna_wc_2_rozloha && (
+              {kupelna_wc_2_rozloha > 0 && (
                 <div className="flex justify-between mb-[15px]">
                   <p className="font-medium text-[16px] text-[#0E3F3B4D] leading-6 tracking-[0.1px]">
                     {translate("filter-bathroom")} + WC 2
@@ -771,7 +781,7 @@ const ApartmentDetail = () => {
                   <span className={"font-bold"}>{kupelna_wc_2_rozloha} m²</span>
                 </div>
               )}
-              {hala && (
+              {hala > 0 && (
                 <div className="flex justify-between mb-[15px]">
                   <p className="font-medium text-[16px] text-[#0E3F3B4D] leading-6 tracking-[0.1px]">
                     {translate("filter-hall")}
@@ -779,7 +789,7 @@ const ApartmentDetail = () => {
                   <span className={"font-bold"}>{hala} m²</span>
                 </div>
               )}
-              {spajza && (
+              {spajza > 0 && (
                 <div className="flex justify-between mb-[15px]">
                   <p className="font-medium text-[16px] text-[#0E3F3B4D] leading-6 tracking-[0.1px]">
                     {translate("filter-pantry")}
@@ -787,7 +797,7 @@ const ApartmentDetail = () => {
                   <span className={"font-bold"}>{spajza} m²</span>
                 </div>
               )}
-              {prirucny_sklad && (
+              {prirucny_sklad > 0 && (
                 <div className="flex justify-between mb-[15px] ">
                   <p className="font-medium text-[16px] text-[#0E3F3B4D] leading-6 tracking-[0.1px]">
                     {translate("filter-handy-storage")}
@@ -795,7 +805,7 @@ const ApartmentDetail = () => {
                   <span className={"font-bold"}>{prirucny_sklad} m²</span>
                 </div>
               )}
-              {spalna && (
+              {spalna > 0 && (
                 <div className="flex justify-between mb-[15px]">
                   <p className="font-medium text-[16px] text-[#0E3F3B4D] leading-6 tracking-[0.1px]">
                     {translate("filter-bedroom")}
@@ -805,7 +815,7 @@ const ApartmentDetail = () => {
               )}
 
 
-              {terasa_rozloha && (
+              {terasa_rozloha > 0 && (
                 <div className="flex justify-between mb-[15px]">
                   <p className="font-medium text-[16px] text-[#0E3F3B4D] leading-6 tracking-[0.1px]">
                     {translate("filter-terrace-alone")}
@@ -813,7 +823,7 @@ const ApartmentDetail = () => {
                   <span className={"font-bold"}>{terasa_rozloha} m²</span>
                 </div>
               )}
-              {balkon_rozloha && (
+              {balkon_rozloha > 0 && (
                 <>
                   <div className="flex justify-between mb-[15px]">
                     <p className="font-medium text-[16px] text-[#0E3F3B4D] leading-6 tracking-[0.1px]">
@@ -824,8 +834,8 @@ const ApartmentDetail = () => {
                   <div className="flex justify-between mb-[70px]">
                     <p className="font-bold text-[16px] leading-6 tracking-[0.1px]">
                       {translate("total-area")}{" "}
-                      {balkon_rozloha && `+ ${translate("filter-balcony-alone")}`}{" "}
-                      {terasa_rozloha && `+ ${translate("filter-terrace-alone")}`}
+                      {balkon_rozloha > 0 && `+ ${translate("filter-balcony-alone")}`}{" "}
+                      {terasa_rozloha > 0 && `+ ${translate("filter-terrace-alone")}`}
                     </p>
                     <span className="font-bold">
                       {(celkova_rozloha + balkon_rozloha + terasa_rozloha).toFixed(
