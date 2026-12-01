@@ -8,7 +8,6 @@ import { isOfferActive } from "../../../lib/specialOffer";
 
 const OFFER_URL = "/end-of-year-exclusive";
 const SEEN_KEY = "end-of-year-popup-seen";
-const DELAY_MS = 5000;
 
 /** Zámerne bez stránky ponuky, detailu apartmánu a stránok s formulárom, kde by popup rušil. */
 const PAGES = ["/", "/ponuka-apartmanov", "/lokalita", "/o-projekte"];
@@ -30,12 +29,8 @@ const OfferPopup = () => {
   useEffect(() => {
     if (!allowed || !isOfferActive() || sessionStorage.getItem(SEEN_KEY)) return;
 
-    const timer = setTimeout(() => {
-      sessionStorage.setItem(SEEN_KEY, "true");
-      setOpened(true);
-    }, DELAY_MS);
-
-    return () => clearTimeout(timer);
+    sessionStorage.setItem(SEEN_KEY, "true");
+    setOpened(true);
   }, [allowed]);
 
   const close = () => setOpened(false);
@@ -80,7 +75,7 @@ const OfferPopup = () => {
         >
           <CloseIcon />
         </button>
-        <Link href={OFFER_URL} onClick={close} className="block">
+        <Link href={OFFER_URL} onClick={close} className="block bg-primary">
           <picture>
             <source media="(min-width: 768px)" srcSet={desktop.srcSet} sizes={desktop.sizes} />
             <img
