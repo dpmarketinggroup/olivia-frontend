@@ -2,6 +2,7 @@ import Link from "next/link";
 import { useTranslation } from "next-i18next";
 import { Table } from "@components/table";
 import OverButtonBigIcon from "@components/icons/OverButtonBig";
+import OfferIntro from "./OfferIntro";
 import { useSpecialOffers } from "../../../lib/hooks/useSpecialOffers";
 
 const SpecialOffer = () => {
@@ -29,21 +30,7 @@ const SpecialOffer = () => {
         </div>
         <div className={"relative w-full max-w-[1200px] mx-auto px-4 xl:px-0 py-[50px] xl:py-[70px]"}>
           {active ? (
-            <>
-              <p className={"text-[#E0CFA2] font-medium text-[20px] leading-[28px] xl:text-[24px] xl:leading-[32px] mb-[12px]"}>
-                {translate("offer-heading")}
-              </p>
-              <h1 className={"text-white text-[32px] leading-[40px] xl:text-[56px] xl:leading-[64px] tracking-[-1px]"}>
-                <span className={"block"}>{translate("offer-title-1")}</span>
-                <span className={"block"}>{translate("offer-title-2")}</span>
-              </h1>
-              <p className={"text-[#E0CFA2] font-bold text-[18px] leading-7 xl:text-[20px] mt-[24px]"}>
-                {translate("offer-valid-until")}
-              </p>
-              <p className={"text-white text-[16px] leading-[24px] mt-[8px] max-w-[720px]"}>
-                {translate("offer-condition")}
-              </p>
-            </>
+            <OfferIntro titleAs="h1" />
           ) : (
             <>
               <h1 className={"text-white text-[36px] leading-[42px] xl:text-[56px] xl:leading-[64px] tracking-[-1px]"}>

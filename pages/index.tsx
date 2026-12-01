@@ -159,7 +159,7 @@ const Home = () => {
         </div>
       </div>
       {/* odstupy od blokov nad a pod, ktoré presahujú svoj kontajner */}
-      <OfferSwiper className="md:mt-[130px] xl:mt-0 xl:mb-[130px]" />
+      <OfferSwiper showIntro className="md:mt-[130px] xl:mt-0 xl:mb-[130px]" />
       {/* <div className="flex justify-center md:h-[400px] sm:h-[350px] h-[250px] xl:mt-2 mt-20 mb-10">*/}
 
 

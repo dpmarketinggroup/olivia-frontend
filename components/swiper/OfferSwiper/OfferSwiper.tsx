@@ -5,6 +5,7 @@ import { useTranslation } from "next-i18next";
 import { A11y, Navigation } from "swiper";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { LeftArrow, RightArrow } from "@components/icons";
+import OfferIntro from "@components/common/SpecialOffer/OfferIntro";
 import { useSpecialOffers } from "../../../lib/hooks/useSpecialOffers";
 import { formatPrice } from "../../../lib/specialOffer";
 import FloorPlanImage from "./FloorPlanImage";
@@ -23,9 +24,11 @@ const NAV_BUTTON =
 
 interface OfferSwiperProps {
   className?: string;
+  /** namiesto nadpisu zobrazí celý úvodný text ponuky */
+  showIntro?: boolean;
 }
 
-const OfferSwiper = ({ className = "" }: OfferSwiperProps) => {
+const OfferSwiper = ({ className = "", showIntro = false }: OfferSwiperProps) => {
   const { t: translate } = useTranslation("home");
   const { locale } = useRouter();
   const { active, apartments } = useSpecialOffers();
@@ -36,13 +39,17 @@ const OfferSwiper = ({ className = "" }: OfferSwiperProps) => {
     locale === "sk" ? value.replace(".", ",") : value;
 
   return (
-    <div className={`${poppins.className} bg-primary px-4 xl:px-0 py-[20px] sm:py-[28px] ${className}`}>
+    <div className={`bg-primary px-4 xl:px-0 pb-[20px] sm:pb-[28px] ${showIntro ? "pt-[50px] xl:pt-[70px]" : "pt-[20px] sm:pt-[28px]"} ${className}`}>
       <div className={"w-full max-w-[1200px] mx-auto"}>
-        <div className={"flex items-center justify-between gap-4 mb-[14px] sm:mb-[20px]"}>
-          <h2 className={"text-[#E0CFA2] font-semibold text-[20px] leading-[28px] sm:text-[32px] sm:leading-[40px] xl:text-[36px]"}>
-            {translate("offer-heading")}
-          </h2>
-          <div className={"flex gap-[8px] shrink-0"}>
+        <div className={`flex justify-between gap-4 mb-[14px] sm:mb-[20px] ${showIntro ? "flex-col sm:flex-row sm:items-end" : "items-center"}`}>
+          {showIntro ? (
+            <OfferIntro />
+          ) : (
+            <h2 className={`${poppins.className} text-[#E0CFA2] font-semibold text-[20px] leading-[28px] sm:text-[32px] sm:leading-[40px] xl:text-[36px]`}>
+              {translate("offer-heading")}
+            </h2>
+          )}
+          <div className={`flex gap-[8px] shrink-0 ${showIntro ? "self-end" : ""}`}>
             <button type="button" className={`offer-prev ${NAV_BUTTON}`}>
               <LeftArrow className="w-[20px] h-[20px]" stroke="#E0CFA2" />
             </button>
@@ -53,6 +60,7 @@ const OfferSwiper = ({ className = "" }: OfferSwiperProps) => {
         </div>
 
         <Swiper
+          className={poppins.className}
           modules={[Navigation, A11y]}
           navigation={{ prevEl: ".offer-prev", nextEl: ".offer-next" }}
           a11y={{
