@@ -39,6 +39,8 @@ export function useSpecialOffers() {
         additionalRoom: Number(
           ((attributes.balkon_rozloha ?? 0) + (attributes.terasa_rozloha ?? 0)).toFixed(2)
         ),
+        hasBalcony: (attributes.balkon_rozloha ?? 0) > 0,
+        hasTerrace: (attributes.terasa_rozloha ?? 0) > 0,
         availability: attributes.dostupnost,
         img: attributes.primarna_foto.data.attributes.url,
       };

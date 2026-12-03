@@ -164,13 +164,14 @@
   menu (120px) vidieť celý carousel. --offer-rest = výška carouselu bez pôdorysu.
 */
 .offer-plan {
-  --offer-rest: 402px;
+  --offer-rest: 422px;
   height: clamp(110px, calc(100vh - 120px - var(--offer-rest)), 200px);
   height: clamp(110px, calc(100svh - 120px - var(--offer-rest)), 200px);
 }
 
 @media (min-width: 640px) {
   .offer-plan {
+    --offer-rest: 402px;
     height: clamp(120px, calc(100vh - 120px - var(--offer-rest)), 260px);
     height: clamp(120px, calc(100svh - 120px - var(--offer-rest)), 260px);
   }

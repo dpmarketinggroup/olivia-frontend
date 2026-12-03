@@ -70,7 +70,7 @@ const OfferSwiper = ({ className = "", showIntro = false }: OfferSwiperProps) =>
           slidesPerView={"auto"}
           spaceBetween={24}
         >
-          {apartments.map(({ id, apartmentNumber, numberOfRooms, totalArea, floor, img, offer }) => (
+          {apartments.map(({ id, apartmentNumber, numberOfRooms, totalArea, additionalRoom, hasBalcony, hasTerrace, floor, img, offer }) => (
             <SwiperSlide key={id} className={"!h-auto !w-full sm:!w-[588px]"}>
               <Link
                 href={`/apartman/${id}`}
@@ -82,9 +82,24 @@ const OfferSwiper = ({ className = "", showIntro = false }: OfferSwiperProps) =>
                 <p className={"text-green2 font-medium text-[13px] sm:text-[15px] leading-[20px] mt-[2px]"}>
                   {[
                     translate("offer-rooms", { rooms: formatNumber(String(numberOfRooms)) }),
-                    `${formatNumber(totalArea.toFixed(2))} m²`,
+                    // rovnaký súčet ako „Výmera apartmánu + Balkon“ na detaile apartmánu
+                    additionalRoom > 0
+                      ? `${formatNumber(totalArea.toFixed(2))} m² (${translate(
+                          hasBalcony && hasTerrace ? "offer-area-with-both" : hasTerrace ? "offer-area-with-terrace" : "offer-area-with-balcony",
+                          { area: formatNumber((totalArea + additionalRoom).toFixed(2)) }
+                        )})`
+                      : `${formatNumber(totalArea.toFixed(2))} m²`,
                     translate("offer-floor", { floor }),
-                  ].join(" · ")}
+                  ].map((part, index, parts) => (
+                    // zalamuje sa len za bodkou medzi údajmi, nie uprostred údaja
+                    <span key={index}>
+                      <span className={"whitespace-nowrap"}>
+                        {part}
+                        {index < parts.length - 1 && " ·"}
+                      </span>
+                      {index < parts.length - 1 && " "}
+                    </span>
+                  ))}
                 </p>
 
                 <div className={"bg-[#FEFDFA] border border-[#E4DDCC] mt-[10px] sm:mt-[14px] px-[12px] py-[8px]"}>
