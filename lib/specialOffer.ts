@@ -25,12 +25,19 @@ export function isOfferActive() {
     return new Date() < OFFER_END;
 }
 
-/** Akciová cena apartmánu; predané apartmány a ponuka po skončení platnosti ju nemajú. */
-export function getSpecialOffer({ cena, zlavnena_cena, dostupnost }: OfferAttributes): SpecialOffer | undefined {
+/**
+ * Akciová cena apartmánu; ponuka po skončení platnosti ju nemá.
+ * Predané apartmány ju majú len s `includeSold` – tabuľky a carousel ich ukážu ako predané,
+ * detail apartmánu akciovú cenu predaného bytu neponúka.
+ */
+export function getSpecialOffer(
+    { cena, zlavnena_cena, dostupnost }: OfferAttributes,
+    { includeSold = false }: { includeSold?: boolean } = {}
+): SpecialOffer | undefined {
     const originalPrice = Number(cena);
     const discountedPrice = Number(zlavnena_cena);
 
-    if (!isOfferActive() || dostupnost === "predaný") return undefined;
+    if (!isOfferActive() || (dostupnost === "predaný" && !includeSold)) return undefined;
     if (!(discountedPrice > 0 && discountedPrice < originalPrice)) return undefined;
 
     return {

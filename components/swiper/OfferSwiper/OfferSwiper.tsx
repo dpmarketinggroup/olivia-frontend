@@ -70,11 +70,11 @@ const OfferSwiper = ({ className = "", showIntro = false }: OfferSwiperProps) =>
           slidesPerView={"auto"}
           spaceBetween={24}
         >
-          {apartments.map(({ id, apartmentNumber, numberOfRooms, totalArea, additionalRoom, hasBalcony, hasTerrace, floor, img, offer }) => (
+          {apartments.map(({ id, apartmentNumber, numberOfRooms, totalArea, additionalRoom, hasBalcony, hasTerrace, floor, img, offer, sold }) => (
             <SwiperSlide key={id} className={"!h-auto !w-full sm:!w-[588px]"}>
               <Link
                 href={`/apartman/${id}`}
-                className={"group h-full flex flex-col bg-[#F5F0E8] text-[#0E3F3B] p-[14px] sm:px-[28px] sm:py-[20px]"}
+                className={`group h-full flex flex-col text-[#0E3F3B] p-[14px] sm:px-[28px] sm:py-[20px] ${sold ? "bg-[#E6E6E6]" : "bg-[#F5F0E8]"}`}
               >
                 <h3 className={"text-[24px] leading-[30px] sm:text-[30px] sm:leading-[36px]"}>
                   {translate("offer-apartment", { number: apartmentNumber })}
@@ -107,15 +107,24 @@ const OfferSwiper = ({ className = "", showIntro = false }: OfferSwiperProps) =>
                     {translate("offer-floor-plan")}
                   </p>
                   <div className={"offer-plan relative"}>
-                    <FloorPlanImage
-                      src={img}
-                      alt={`${translate("offer-floor-plan")} – ${translate("offer-apartment", { number: apartmentNumber })}`}
-                    />
+                    <div className={`absolute inset-0 ${sold ? "grayscale opacity-40" : ""}`}>
+                      <FloorPlanImage
+                        src={img}
+                        alt={`${translate("offer-floor-plan")} – ${translate("offer-apartment", { number: apartmentNumber })}`}
+                      />
+                    </div>
+                    {sold && (
+                      <div className={"absolute inset-0 flex items-center justify-center"}>
+                        <span className={"bg-[#EE4C36] text-white font-semibold uppercase tracking-[2px] text-[22px] sm:text-[28px] leading-none px-[20px] py-[10px] -rotate-6 shadow-lg"}>
+                          {translate("filter-sold")}
+                        </span>
+                      </div>
+                    )}
                   </div>
                 </div>
 
                 {/* na mobile je zvýhodnená cena v samostatnom riadku, aby zostala dostatočne veľká */}
-                <dl className={"grid grid-cols-2 sm:grid-cols-[auto_auto_auto] bg-primary text-white whitespace-nowrap mt-[10px] sm:mt-[14px] px-[14px] py-[10px] sm:py-[12px]"}>
+                <dl className={`grid grid-cols-2 sm:grid-cols-[auto_auto_auto] text-white whitespace-nowrap mt-[10px] sm:mt-[14px] px-[14px] py-[10px] sm:py-[12px] ${sold ? "bg-[#8A8A8A]" : "bg-primary"}`}>
                   <div className={"sm:pr-[12px]"}>
                     <dt className={"font-medium text-[13px] leading-[20px]"}>{translate("offer-list-price")}</dt>
                     <dd className={"text-[18px] sm:text-[20px] leading-[28px] sm:leading-[36px]"}>
@@ -138,7 +147,7 @@ const OfferSwiper = ({ className = "", showIntro = false }: OfferSwiperProps) =>
 
                 <div className={"flex items-center justify-between gap-4 mt-auto pt-[10px] sm:pt-[14px]"}>
                   <p className={"font-medium text-[13px] sm:text-[15px] leading-[22px]"}>
-                    {translate("offer-validity")}
+                    {sold ? translate("offer-sold") : translate("offer-validity")}
                   </p>
                   <span aria-hidden className={"text-[22px] leading-[22px] transition-transform group-hover:translate-x-1"}>
                     →

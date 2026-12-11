@@ -30,6 +30,16 @@ const TableRow = ({ apartmentNumber, numberOfRooms, availability, price, totalAr
     }
 
     const { t: translate } = useTranslation('home');
+    const sold = availability === 'predaný';
+
+    function getRowStyle() {
+        if (!offer) return 'w-full hover:bg-[#0E3F3B33]';
+        const offerRow = 'flex-wrap xl:flex-nowrap -mx-4 pl-3 pr-4 mb-[4px] border-l-4';
+        // predaný akciový apartmán: sivý riadok, aby bolo hneď vidieť, že už nie je v ponuke
+        return sold
+            ? `${offerRow} border-[#9A9A9A] bg-[#E6E6E6] hover:bg-[#DADADA] text-[#0E3F3B]/60`
+            : `${offerRow} border-yellow bg-[#FFEFD1] hover:bg-[#FFE2AD]`;
+    }
     const translateAvailability = (availability: string) => {
         if (availability === 'voľný')
             return translate("filter-available")
@@ -40,9 +50,7 @@ const TableRow = ({ apartmentNumber, numberOfRooms, availability, price, totalAr
 
     return (
         <Link href={`/apartman/${id}`}>
-            <div className={`group cursor-pointer flex items-center justify-between py-[20px] xl:relative ${offer
-                ? 'flex-wrap xl:flex-nowrap -mx-4 pl-3 pr-4 mb-[4px] border-l-4 border-yellow bg-[#FFEFD1] hover:bg-[#FFE2AD]'
-                : 'w-full hover:bg-[#0E3F3B33]'}`}>
+            <div className={`group cursor-pointer flex items-center justify-between py-[20px] xl:relative ${getRowStyle()}`}>
                 <div className={'xl:w-[130px] font-bold text-[18px] leading-[28px]'}>
                     {apartmentNumber}
                 </div>
@@ -65,14 +73,14 @@ const TableRow = ({ apartmentNumber, numberOfRooms, availability, price, totalAr
                 </div>
                 <div className={'xl:w-[130px] hidden xl:flex'}>
                     {/* {price ? `${price} €` : '-'} */}
-                    {offer ? <OfferPrice offer={offer} /> : price}
+                    {offer ? <OfferPrice offer={offer} sold={sold} /> : price}
                 </div>
                 <div className={'xl:w-[130px]'}>
                     <div className={`${getColor()} w-min px-[10px] h-[30px] flex items-center justify-center font-medium text-white text-[14px] leading-[20px] ml-auto`}>
                         {translateAvailability(availability)}
                     </div>
                 </div>
-                {offer && <OfferPrice offer={offer} className={'w-full mt-[12px] xl:hidden'} />}
+                {offer && <OfferPrice offer={offer} sold={sold} className={'w-full mt-[12px] xl:hidden'} />}
                 <div className={`absolute w-[200px] h-[180px] hidden group-hover:flex items-center flex-col z-[3] top-[90%] left-[39%]`}>
                     <div style={{
                         width: 0,

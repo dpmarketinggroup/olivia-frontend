@@ -702,7 +702,7 @@ const Building = () => {
                       getAdditionalRoom(attributes).toFixed(2)
                     ),
                     img: attributes.primarna_foto.data.attributes.url,
-                    offer: getSpecialOffer(attributes),
+                    offer: getSpecialOffer(attributes, { includeSold: true }),
                   },
                 ]}
               />
@@ -764,7 +764,7 @@ const Building = () => {
                       getAdditionalRoom(attributes).toFixed(2)
                     ),
                     img: attributes.primarna_foto.data.attributes.url,
-                    offer: getSpecialOffer(attributes),
+                    offer: getSpecialOffer(attributes, { includeSold: true }),
                   },
                 ]}
               />
@@ -826,7 +826,7 @@ const Building = () => {
                       getAdditionalRoom(attributes).toFixed(2)
                     ),
                     img: attributes.primarna_foto.data.attributes.url,
-                    offer: getSpecialOffer(attributes),
+                    offer: getSpecialOffer(attributes, { includeSold: true }),
                   },
                 ]}
               />
@@ -889,7 +889,7 @@ const Building = () => {
                       getAdditionalRoom(attributes).toFixed(2)
                     ),
                     img: attributes.primarna_foto.data.attributes.url,
-                    offer: getSpecialOffer(attributes),
+                    offer: getSpecialOffer(attributes, { includeSold: true }),
                   },
                 ]}
               />
@@ -952,7 +952,7 @@ const Building = () => {
                       getAdditionalRoom(attributes).toFixed(2)
                     ),
                     img: attributes.primarna_foto.data.attributes.url,
-                    offer: getSpecialOffer(attributes),
+                    offer: getSpecialOffer(attributes, { includeSold: true }),
                   },
                 ]}
               />

@@ -19,14 +19,14 @@ const APARTMENTS_URL = `${STRAPI_PROXY}/byts?pagination[pageSize]=200&populate=*
 const fetcher = (url: string): Promise<Response[]> =>
   axios.get(url).then((res) => res.data.data);
 
-/** Zvýhodnené apartmány zo Strapi od najlacnejšieho – spoločné pre tabuľku aj carousel. */
+/** Zvýhodnené apartmány zo Strapi od najlacnejšieho, predané na konci – spoločné pre tabuľku aj carousel. */
 export function useSpecialOffers() {
   const active = useOfferActive();
   const { data, error } = useSWR(APARTMENTS_URL, fetcher);
 
   const apartments = (data ?? [])
     .flatMap(({ id, attributes }) => {
-      const offer = getSpecialOffer(attributes);
+      const offer = getSpecialOffer(attributes, { includeSold: true });
       if (!offer) return [];
 
       return {
@@ -42,10 +42,11 @@ export function useSpecialOffers() {
         hasBalcony: (attributes.balkon_rozloha ?? 0) > 0,
         hasTerrace: (attributes.terasa_rozloha ?? 0) > 0,
         availability: attributes.dostupnost,
+        sold: attributes.dostupnost === "predaný",
         img: attributes.primarna_foto.data.attributes.url,
       };
     })
-    .sort((a, b) => a.offer.discountedPrice - b.offer.discountedPrice);
+    .sort((a, b) => Number(a.sold) - Number(b.sold) || a.offer.discountedPrice - b.offer.discountedPrice);
 
   return { active, apartments, error, isLoading: !data && !error };
 }
